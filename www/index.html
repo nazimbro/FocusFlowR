@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FocusFlow</title><meta name="description" content="FocusFlow Pomodoro timer. Focus Better. Work Smarter.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/themes.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="loader" aria-label="Loading"></div>
+<nav aria-label="Main">
+ <div class="brand"><img src="assets/icons/logo.svg" alt="" width="36"><b>FocusFlow</b></div>
+ <a href="#timer">◷<span>Timer</span></a><a href="#tasks">☑<span>Tasks</span></a><a href="#statistics">▥<span>Statistics</span></a><a href="#history">↺<span>History</span></a><a href="#settings">⚙<span>Settings</span></a><a href="#about">ⓘ<span>About Project</span></a>
+</nav>
+<main>
+<header><p>Focus Better. Work Smarter.</p><button id="themeBtn">Toggle theme</button></header>
+
+<section id="timer" class="card center">
+ <div class="row" id="modes"><button data-mode="focus">Focus</button><button data-mode="short">Short break</button><button data-mode="long">Long break</button></div>
+ <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><circle cx="60" cy="60" r="54"/><circle id="arc" cx="60" cy="60" r="54" pathLength="100"/></svg>
+  <div><output id="clock">25:00</output><span id="percent">0%</span></div></div>
+ <h2 id="status" aria-live="polite">Ready to focus</h2><p id="current">No task selected</p><p id="cycle"></p>
+ <div class="row"><button id="startBtn" class="primary">Start</button><button id="resetBtn">Reset</button><button id="skipBtn">Skip session</button></div>
+ <div class="row"><button id="focusBtn">Focus mode</button><button id="fullBtn">Fullscreen</button></div>
+</section>
+
+<section id="tasks">
+ <form id="taskForm" class="card row">
+  <label>Task<input id="taskName" required maxlength="80"></label>
+  <label>Priority<select id="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+  <label>Pomodoros<input id="estimate" type="number" min="1" max="50" value="1" required></label>
+  <button class="primary" id="saveTask">Add task</button>
+ </form>
+ <div class="row" id="filters"><button data-filter="all">All</button><button data-filter="pending">Pending</button><button data-filter="done">Completed</button></div>
+ <ul id="taskList"></ul>
+</section>
+
+<section id="statistics">
+ <div id="metrics" class="grid"></div>
+ <div class="card"><h3>Daily goal</h3><progress id="goalBar" max="100"></progress><p id="goalText"></p></div>
+ <div class="card"><h3>Daily focus activity (minutes)</h3><div id="daily" class="chart"></div></div>
+ <div class="card"><h3>Weekly productivity (minutes, by week starting)</h3><div id="weekly" class="chart"></div></div>
+ <div class="card"><h3>Focus time by task</h3><div id="dist"></div></div>
+</section>
+
+<section id="history">
+ <div class="row"><label>Search<input id="search" type="search"></label><label>Date<input id="dateFilter" type="date"></label><button id="exportBtn">Export CSV</button><button id="clearBtn">Clear history</button></div>
+ <div class="card scroll"><table><thead><tr><th>Date</th><th>Time</th><th>Task</th><th>Type</th><th>Duration</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="settings"><form id="settingsForm" class="card grid">
+ <label>Focus minutes<input name="focus" type="number" min="1" max="180"></label>
+ <label>Short break minutes<input name="short" type="number" min="1" max="60"></label>
+ <label>Long break minutes<input name="long" type="number" min="1" max="90"></label>
+ <label>Sessions before long break<input name="every" type="number" min="1" max="12"></label>
+ <label>Daily goal (minutes)<input name="goal" type="number" min="1" max="1440"></label>
+ <label>Alarm sound<select name="sound"><option value="bell">Bell</option><option value="beep">Digital beep</option><option value="chime">Soft chime</option><option value="classic">Classic alarm</option><option value="silent">Silent</option></select></label>
+ <label>Volume<input name="volume" type="range" min="0" max="100"></label>
+ <label>Theme<select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+ <label class="check"><input name="autoBreak" type="checkbox">Auto-start breaks</label>
+ <label class="check"><input name="autoFocus" type="checkbox">Auto-start focus</label>
+ <label class="check"><input name="notify" type="checkbox">Browser notifications</label>
+ <button type="button" id="testBtn">Test sound</button><button type="button" id="defaultsBtn">Reset to default</button>
+</form></section>
+
+<section id="about" class="card"><h2>About FocusFlow</h2><p>A Pomodoro timer with task tracking and focus statistics, built with HTML, CSS and vanilla JavaScript. Your data stays in this browser.</p><p>Developed by Nazim Uddin.</p></section>
+
+<footer>Developed by Nazim Uddin, <span id="year"></span>. <a href="https://nazim-uddin-portfolio.web.app/">Back to Portfolio</a></footer>
+</main>
+<script src="js/app.js"></script><script src="js/settings.js"></script><script src="js/tasks.js"></script><script src="js/history.js"></script><script src="js/statistics.js"></script><script src="js/timer.js"></script>
+<script src="js/native.js"></script></body></html>
